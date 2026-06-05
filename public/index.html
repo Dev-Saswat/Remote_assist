@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Portable Remote Assist</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar">
+        <div>
+          <p class="eyebrow">Final Year Project</p>
+          <h1>Portable Remote Assist</h1>
+        </div>
+        <div class="status-pill" id="connectionStatus">Idle</div>
+      </section>
+
+      <section class="login-panel" id="loginPanel">
+        <div class="login-copy">
+          <p class="eyebrow">Secure access</p>
+          <h2>Sign in to start a remote support session</h2>
+        </div>
+        <form class="login-form" id="loginForm">
+          <label class="code-entry">
+            <span class="label">Username</span>
+            <input id="username" placeholder="host or controller" autocomplete="username">
+          </label>
+          <label class="code-entry">
+            <span class="label">Password</span>
+            <input id="password" type="password" placeholder="Any demo password" autocomplete="current-password">
+          </label>
+          <div class="login-actions">
+            <button class="primary-button" id="loginHost" type="submit" value="host">Host login</button>
+            <button class="ghost-button" id="loginController" type="submit" value="viewer">Controller login</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="mode-grid is-hidden" id="rolePicker">
+        <button class="role-button" id="hostMode" type="button">
+          <span class="role-icon">↥</span>
+          <span>
+            <strong>Host computer</strong>
+            <small>Share this screen and receive guidance.</small>
+          </span>
+        </button>
+        <button class="role-button" id="viewerMode" type="button">
+          <span class="role-icon">↧</span>
+          <span>
+            <strong>Controller</strong>
+            <small>Join with a code and assist remotely.</small>
+          </span>
+        </button>
+      </section>
+
+      <section class="workspace is-hidden" id="hostPanel">
+        <div class="session-bar">
+          <div>
+            <p class="label">Session code</p>
+            <output class="session-code" id="sessionCode">------</output>
+          </div>
+          <button class="primary-button" id="startHost" type="button">Start sharing</button>
+          <button class="ghost-button" id="stopHost" type="button" disabled>Stop</button>
+        </div>
+
+        <div class="media-layout">
+          <div class="video-stage" id="hostStage">
+            <video id="hostPreview" autoplay muted playsinline></video>
+            <div class="remote-pointer is-hidden" id="hostPointer"></div>
+            <div class="click-marker is-hidden" id="hostClickMarker"></div>
+            <div class="empty-state" id="hostEmpty">Create a session, then choose the screen or window to share.</div>
+          </div>
+          <aside class="side-panel">
+            <h2>Guidance</h2>
+            <div class="identity-panel">
+              <span class="label">Controller</span>
+              <strong id="controllerIdentity">Waiting for controller</strong>
+            </div>
+            <div class="native-control">
+              <div class="native-actions">
+                <a class="download-button" href="/downloads/RemoteAssistHost.exe" download>Download host app</a>
+                <button class="primary-button" id="enableNative" type="button">Enable local control</button>
+                <button class="ghost-button" id="disableNative" type="button" disabled>Disable</button>
+              </div>
+              <div class="helper-status" id="nativeStatus">Local control off</div>
+            </div>
+            <div class="event-log" id="hostEvents"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="workspace is-hidden" id="viewerPanel">
+        <div class="session-bar">
+          <div class="code-entry">
+            <span class="label">Private room</span>
+            <strong class="room-name" id="roomName">Signed-in account</strong>
+          </div>
+          <button class="primary-button" id="joinSession" type="button">Connect to host</button>
+          <button class="ghost-button" id="leaveSession" type="button" disabled>Leave</button>
+        </div>
+
+        <div class="media-layout">
+          <div class="video-stage" id="viewerStage">
+            <video id="remoteVideo" autoplay playsinline></video>
+            <img class="remote-frame is-hidden" id="remoteFrame" alt="Remote host screen">
+            <div class="empty-state" id="viewerEmpty">Waiting for the host screen.</div>
+          </div>
+          <aside class="side-panel">
+            <h2>Controls</h2>
+            <label class="toggle-row">
+              <input id="pointerMode" type="checkbox" checked>
+              <span>Send pointer guidance</span>
+            </label>
+            <label class="toggle-row">
+              <input id="keyboardMode" type="checkbox">
+              <span>Send keyboard guidance</span>
+            </label>
+            <div class="hint-box">Mouse and keyboard become real host-PC input only when the host runs the local helper and enables control.</div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="chat-strip is-hidden" id="chatPanel">
+        <div class="messages" id="messages"></div>
+        <form class="chat-form" id="chatForm">
+          <input id="chatInput" placeholder="Type a message" autocomplete="off">
+          <button class="primary-button" type="submit">Send</button>
+        </form>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

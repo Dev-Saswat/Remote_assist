@@ -1,0 +1,19 @@
+{
+  "name": "remote-assist-mvp",
+  "version": "1.0.0",
+  "description": "Consent-based WebRTC remote assistance MVP for a final year project.",
+  "main": "server.js",
+  "scripts": {
+    "build:helper": "powershell -ExecutionPolicy Bypass -File .\\build-helper.ps1",
+    "helper": ".\\dist\\RemoteAssistHostHelper.exe",
+    "start": "node server.js"
+  },
+  "keywords": [
+    "webrtc",
+    "remote-assistance",
+    "screen-sharing",
+    "final-year-project"
+  ],
+  "author": "",
+  "license": "MIT"
+}
